@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: cache-node
+
+server:
+  port: ${PORT:9001}
+
+cache:
+  capacity: ${CACHE_CAPACITY:1000}
+  eviction-policy: ${CACHE_EVICTION_POLICY:LRU}
+
+node:
+  id: ${NODE_ID:node-1}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

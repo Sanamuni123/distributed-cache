@@ -1,0 +1,18 @@
+spring:
+  application:
+    name: cache-coordinator
+
+server:
+  port: ${PORT:8080}
+
+coordinator:
+  # id=host:port,id=host:port,...
+  nodes: ${CACHE_NODES:node-1=localhost:9001,node-2=localhost:9002,node-3=localhost:9003}
+  replication-factor: ${REPLICATION_FACTOR:2}
+  virtual-nodes: ${VIRTUAL_NODES:150}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

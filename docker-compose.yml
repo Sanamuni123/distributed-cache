@@ -1,0 +1,51 @@
+services:
+  cache-node-1:
+    build:
+      context: .
+      dockerfile: cache-node/Dockerfile
+    environment:
+      NODE_ID: node-1
+      PORT: 9001
+      CACHE_CAPACITY: 1000
+      CACHE_EVICTION_POLICY: LRU
+    ports:
+      - "9001:9001"
+
+  cache-node-2:
+    build:
+      context: .
+      dockerfile: cache-node/Dockerfile
+    environment:
+      NODE_ID: node-2
+      PORT: 9002
+      CACHE_CAPACITY: 1000
+      CACHE_EVICTION_POLICY: LRU
+    ports:
+      - "9002:9002"
+
+  cache-node-3:
+    build:
+      context: .
+      dockerfile: cache-node/Dockerfile
+    environment:
+      NODE_ID: node-3
+      PORT: 9003
+      CACHE_CAPACITY: 1000
+      CACHE_EVICTION_POLICY: LFU
+    ports:
+      - "9003:9003"
+
+  coordinator:
+    build:
+      context: .
+      dockerfile: cache-coordinator/Dockerfile
+    environment:
+      CACHE_NODES: "node-1=cache-node-1:9001,node-2=cache-node-2:9002,node-3=cache-node-3:9003"
+      REPLICATION_FACTOR: 2
+      VIRTUAL_NODES: 150
+    ports:
+      - "8080:8080"
+    depends_on:
+      - cache-node-1
+      - cache-node-2
+      - cache-node-3
